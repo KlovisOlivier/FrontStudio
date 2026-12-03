@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrontStore Studio — Katalog Toko Online Modern</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            light: '#FDF6E9',
+                            DEFAULT: '#FBF2E1',
+                            dark: '#F5E4C8',
+                        },
+                        brand: {
+                            DEFAULT: '#F26422',
+                            hover: '#D95316',
+                            soft: '#FFF0E8',
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            hover: '#1EBE5D',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(31, 41, 55, 0.06)',
+                        'card': '0 4px 20px -2px rgba(31, 41, 55, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FBF2E1;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF6E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5C8A8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F26422;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Checkbox */
+        .custom-checkbox {
+            accent-color: #F26422;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-brand selection:text-white">
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5 gap-4">
+                
+                <!-- Logo Kiri -->
+                <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateTo('beranda')">
+                    <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white font-display font-extrabold text-xl shadow-sm">
+                        F
+                    </div>
+                    <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-gray-900">
+                        FrontStore
+                    </span>
+                </div>
+
+                <!-- Menu Tengah (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8" id="desktop-nav">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn relative py-2 text-sm font-semibold transition-colors text-brand">
+                        Beranda
+                        <span class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-brand rounded-full"></span>
+                    </button>
+                    <button onclick="navigateTo('katalog')" data-nav="katalog" class="nav-btn relative py-2 text-sm font-medium text-gray-600 hover:text-brand transition-colors">
+                        Katalog
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-0.5 bg-brand rounded-full"></span>
+                    </button>
+                    <button onclick="navigateTo('promo')" data-nav="promo" class="nav-btn relative py-2 text-sm font-medium text-gray-600 hover:text-brand transition-colors">
+                        Promo
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-0.5 bg-brand rounded-full"></span>
+                    </button>
+                    <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-btn relative py-2 text-sm font-medium text-gray-600 hover:text-brand transition-colors">
+                        Tentang
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-0.5 bg-brand rounded-full"></span>
+                    </button>
+                </nav>
+
+                <!-- Search Bar & Action Icons -->
+                <div class="flex items-center gap-3 sm:gap-4 flex-1 md:flex-initial justify-end">
+                    <!-- Kolom Pencarian -->
+                    <div class="relative w-full max-w-xs lg:w-64">
+                        <input 
+                            type="text" 
+                            id="global-search" 
+                            placeholder="Cari produk UMKM..." 
+                            oninput="handleSearch(this.value)"
+                            class="w-full pl-4 pr-10 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all"
+                        >
+                        <button onclick="navigateTo('katalog')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Tombol Keranjang Belanja -->
+                    <button onclick="navigateTo('keranjang')" class="relative p-2.5 rounded-xl hover:bg-orange-50 text-gray-800 transition-colors" aria-label="Keranjang Belanja">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 bg-brand text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                            2
+                        </span>
+                    </button>
+
+                    <!-- Tombol Profil / Tentang Studio -->
+                    <button onclick="navigateTo('tentang')" class="p-2.5 rounded-xl hover:bg-orange-50 text-gray-800 transition-colors hidden sm:flex" title="Profil FrontStore Studio">
+                        <i data-lucide="user-circle" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Hamburger Menu (Mobile) -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl hover:bg-gray-100 text-gray-700">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Mobile -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gray-100 flex flex-col space-y-2">
+                <button onclick="navigateTo('beranda'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-800 hover:bg-brand-soft hover:text-brand">Beranda</button>
+                <button onclick="navigateTo('katalog'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-800 hover:bg-brand-soft hover:text-brand">Katalog Produk</button>
+                <button onclick="navigateTo('promo'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-800 hover:bg-brand-soft hover:text-brand">Promo Spesial</button>
+                <button onclick="navigateTo('tentang'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-800 hover:bg-brand-soft hover:text-brand">Tentang FrontStore Studio</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main id="app-content" class="flex-1 w-full">
+        <!-- Konten dirender secara dinamis melalui JavaScript -->
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-orange-100 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white font-display font-extrabold text-lg">F</div>
+                        <span class="font-display font-extrabold text-xl text-gray-900">FrontStore Studio</span>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed max-w-md mb-4">
+                        Solusi pembuatan website katalog toko online & landing page penjualan modern untuk UMKM Indonesia. Cepat, responsif di semua perangkat, dan terhubung langsung ke WhatsApp.
+                    </p>
+                    <p class="text-xs font-medium text-gray-500">
+                        Dibuat oleh <span class="text-gray-800 font-semibold">Giga Wahyu Aditya</span> (11 PPLG 1) — Proyek LKPD PAS Gasal
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-gray-900 mb-3 text-sm">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><button onclick="navigateTo('beranda')" class="hover:text-brand transition-colors">Beranda</button></li>
+                        <li><button onclick="navigateTo('katalog')" class="hover:text-brand transition-colors">Katalog Produk</button></li>
+                        <li><button onclick="navigateTo('promo')" class="hover:text-brand transition-colors">Promo & Diskon</button></li>
+                        <li><button onclick="navigateTo('keranjang')" class="hover:text-brand transition-colors">Keranjang Belanja</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-gray-900 mb-3 text-sm">Layanan Jasa Website</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><button onclick="navigateTo('tentang')" class="hover:text-brand transition-colors">Paket Starter (Rp150.000)</button></li>
+                        <li><button onclick="navigateTo('tentang')" class="hover:text-brand transition-colors">Paket Bisnis (Rp300.000)</button></li>
+                        <li><button onclick="navigateTo('tentang')" class="hover:text-brand transition-colors">Paket Pro (Rp500.000)</button></li>
+                        <li class="pt-1">
+                            <a href="https://wa.me/6281234567890?text=Halo%20FrontStore%20Studio,%20saya%20tertarik%20konsultasi%20pembuatan%20website%20toko%20online." target="_blank" class="inline-flex items-center gap-1.5 text-whatsapp font-semibold hover:underline">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Konsultasi WhatsApp
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+                <p>&copy; 2026 FrontStore Studio. Seluruh hak cipta dilindungi.</p>
+                <p>www.frontstorestudio.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL CHECKOUT WHATSAPP ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl fade-in relative">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-gray-100 text-gray-500">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-green-100 text-whatsapp flex items-center justify-center">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-lg text-gray-900">Checkout via WhatsApp</h3>
+                    <p class="text-xs text-gray-500">Lengkapi data singkat untuk kirim pesanan ke Admin</p>
+                </div>
+            </div>
+
+            <form onsubmit="submitWhatsAppCheckout(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1.5">Nama Lengkap Pemesan *</label>
+                    <input type="text" id="cust-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1.5">Alamat Pengiriman / Catatan *</label>
+                    <textarea id="cust-address" required rows="3" placeholder="Contoh: Jl. Merdeka No. 12, Kudus (Catatan: Kirim sore hari)" class="w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"></textarea>
+                </div>
+
+                <div class="bg-cream-light rounded-2xl p-3.5 text-xs space-y-1.5 border border-orange-100">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Total Item Dipilih:</span>
+                        <span id="modal-item-count" class="font-semibold text-gray-900">2 Barang</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-bold text-gray-900 pt-1 border-t border-orange-200/60">
+                        <span>Total Pembayaran:</span>
+                        <span id="modal-total-price" class="text-brand">Rp195.000</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Kirim Pesanan ke WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-gray-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <span class="w-6 h-6 rounded-full bg-brand flex items-center justify-center text-white shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="toast-message">Produk ditambahkan ke keranjang!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // Nomor WhatsApp Admin Toko (Bisa diganti nomor asli)
+        const ADMIN_WA_NUMBER = "6281234567890";
+
+        // Data Produk Lengkap Sesuai Mockup LKPD
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Kaos Katun Polos",
+                price: 85000,
+                originalPrice: 95000,
+                badge: "10% OFF",
+                category: "Fesyen",
+                subCategory: "Pakaian Pria / Kaos",
+                rating: 4.9,
+                reviews: 84,
+                description: "Kaos katun polos berbahan 100% cotton combed 30s yang lembut, menyerap keringat, dan nyaman dipakai sehari-hari. Jahitan rantai rapi standar distro.",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Putih Bersih", hex: "#FFFFFF" },
+                    { name: "Hitam Pekat", hex: "#1F2937" },
+                    { name: "Krem Hangat", hex: "#E5D3B3" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 95
+            },
+            {
+                id: 2,
+                name: "Tas Ransel Kanvas",
+                price: 120000,
+                originalPrice: null,
+                badge: null,
+                category: "Aksesoris",
+                subCategory: "Tas & Ransel",
+                rating: 4.8,
+                reviews: 62,
+                description: "Tas ransel kanvas premium dengan kompartemen laptop hingga 15 inci, tali bahu empuk, dan aksen kulit sintetis tahan air. Cocok untuk kuliah, kerja, maupun traveling.",
+                sizes: ["All Size"],
+                colors: [
+                    { name: "Navy Krem", hex: "#2C3E50" },
+                    { name: "Cokelat Tanah", hex: "#8B5A2B" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 92
+            },
+            {
+                id: 3,
+                name: "Soto Ayam Kudus",
+                price: 35000,
+                originalPrice: 42000,
+                badge: "Diskon",
+                category: "Kuliner",
+                subCategory: "Makanan Khas Nusantara",
+                rating: 4.9,
+                reviews: 150,
+                description: "Paket lengkap Soto Ayam Kudus autentik dengan kuah kaldu bening gurih rempah pilihan, suwiran ayam kampung, tauge segar, bawang putih goreng, dan sambal khas.",
+                sizes: ["Porsi Reguler", "Porsi Jumbo"],
+                colors: [
+                    { name: "Original", hex: "#F59E0B" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 98
+            },
+            {
+                id: 4,
+                name: "Sepatu Olahraga",
+                price: 80000,
+                originalPrice: 90000,
+                badge: "10% OFF",
+                category: "Olahraga",
+                subCategory: "Sepatu Lari & Sneakers",
+                rating: 4.7,
+                reviews: 73,
+                description: "Sepatu olahraga ringan dengan sol empuk anti-slip dan sirkulasi udara breathable mesh. Nyaman digunakan untuk jogging, gym, maupun aktivitas santai harian.",
+                sizes: ["39", "40", "41", "42", "43"],
+                colors: [
+                    { name: "Biru Sporty", hex: "#2563EB" },
+                    { name: "Oranye Energi", hex: "#F26422" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 89
+            },
+            {
+                id: 5,
+                name: "Kopi Susu Gula Aren",
+                price: 10000,
+                originalPrice: 15000,
+                badge: "Diskon",
+                category: "Kuliner",
+                subCategory: "Minuman Kekinian",
+                rating: 4.9,
+                reviews: 210,
+                description: "Perpaduan espresso biji kopi pilihan Nusantara dengan susu segar creamy dan manis alami gula aren organik. Dikemas higienis dalam botol siap minum 250ml.",
+                sizes: ["250ml", "500ml", "1 Liter"],
+                colors: [
+                    { name: "Caramel Brown", hex: "#78350F" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 97
+            },
+            {
+                id: 6,
+                name: "Gantungan Kunci",
+                price: 35000,
+                originalPrice: 40000,
+                badge: "Diskon",
+                category: "Aksesoris",
+                subCategory: "Souvenir & Kerajinan",
+                rating: 4.8,
+                reviews: 45,
+                description: "Gantungan kunci kulit sintetis premium dengan pengait logam kokoh anti-karat. Cocok untuk kunci motor, mobil, maupun hiasan tas.",
+                sizes: ["Standar"],
+                colors: [
+                    { name: "Cokelat Tan", hex: "#C26D38" },
+                    { name: "Hitam Klasik", hex: "#1F2937" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 84
+            },
+            {
+                id: 7,
+                name: "Kemeja Linen Kasual Pria",
+                price: 125000,
+                originalPrice: 145000,
+                badge: null,
+                category: "Fesyen",
+                subCategory: "Pakaian Pria / Kemeja",
+                rating: 4.8,
+                reviews: 120,
+                description: "Kemeja linen kasual pria dari bahan linen premium yang adem, ringan, dan sangat nyaman digunakan untuk berbagai aktivitas harian maupun santai. Memiliki potongan santai dengan serat kain yang lembut di kulit.",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Krem Linen", hex: "#EAE0D0" },
+                    { name: "Hijau Zaitun", hex: "#5C6B3C" },
+                    { name: "Biru Navy", hex: "#1E2F5B" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 99
+            },
+            {
+                id: 8,
+                name: "Kaos Polos Cotton Combed",
+                price: 95000,
+                originalPrice: null,
+                badge: null,
+                category: "Fesyen",
+                subCategory: "Pakaian Pria / Kaos",
+                rating: 4.8,
+                reviews: 91,
+                description: "Kaos polos premium dengan bahan cotton combed 24s yang lebih tebal namun tetap sejuk. Tidak mudah melar dan warna tahan lama meski dicuci berkali-kali.",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Dark Charcoal", hex: "#27272A" },
+                    { name: "Navy", hex: "#1E3A8A" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 90
+            },
+            {
+                id: 9,
+                name: "Jaket Hoodie Fleece",
+                price: 115000,
+                originalPrice: 135000,
+                badge: "10% OFF",
+                category: "Fesyen",
+                subCategory: "Pakaian Pria / Jaket",
+                rating: 4.9,
+                reviews: 108,
+                description: "Jaket hoodie berbahan cotton fleece tebal dan halus di bagian dalam. Hangat dipakai berkendara maupun di ruangan ber-AC dengan potongan modern.",
+                sizes: ["M", "L", "XL"],
+                colors: [
+                    { name: "Terracotta Orange", hex: "#C2593F" },
+                    { name: "Hitam", hex: "#1F2937" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 94
+            },
+            {
+                id: 10,
+                name: "Headphone Wireless Studio",
+                price: 185000,
+                originalPrice: 210000,
+                badge: "10% OFF",
+                category: "Elektronik",
+                subCategory: "Audio & Gadget",
+                rating: 4.8,
+                reviews: 67,
+                description: "Headphone nirkabel Bluetooth 5.3 dengan suara bass jernih, bantalan telinga empuk, dan daya tahan baterai hingga 20 jam pemakaian nonstop.",
+                sizes: ["Standard"],
+                colors: [
+                    { name: "Matte Black", hex: "#1F2937" },
+                    { name: "Silver Grey", hex: "#9CA3AF" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 91
+            },
+            {
+                id: 11,
+                name: "Botol Minum Vacuum Flask",
+                price: 65000,
+                originalPrice: null,
+                badge: null,
+                category: "Rumah Tangga",
+                subCategory: "Perlengkapan Minum",
+                rating: 4.7,
+                reviews: 54,
+                description: "Tumbler stainless steel 500ml tahan panas dan dingin hingga 12 jam. Desain minimalis anti bocor, cocok dibawa ke sekolah, kampus, atau kantor.",
+                sizes: ["500ml"],
+                colors: [
+                    { name: "Sage Blue", hex: "#9BB5B8" },
+                    { name: "Krem", hex: "#F3E5AB" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?auto=format&fit=crop&w=600&q=80"
+                ],
+                popularScore: 86
+            }
+        ];
+
+        // State Aplikasi
+        let state = {
+            currentPage: 'beranda',
+            selectedCategory: 'Semua Produk',
+            searchQuery: '',
+            minPrice: '',
+            maxPrice: '',
+            sortBy: 'popular',
+            selectedProductId: 7,
+            detailState: {
+                imageIndex: 0,
+                size: 'M',
+                colorIndex: 0,
+                qty: 1
+            },
+            // Default 2 item di keranjang sesuai mockup LKPD
+            cart: [
+                {
+                    cartId: 'item-8-L',
+                    productId: 8,
+                    name: "Kaos Polos Cotton Combed",
+                    price: 95000,
+                    size: "L",
+                    color: "Dark Charcoal",
+                    qty: 1,
+                    image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=300&q=80",
+                    checked: true
+                },
+                {
+                    cartId: 'item-9-L',
+                    productId: 9,
+                    name: "Jaket Hoodie Fleece",
+                    price: 115000,
+                    size: "L",
+                    color: "Terracotta Orange",
+                    qty: 1,
+                    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=300&q=80",
+                    checked: true
+                }
+            ]
+        };
+
+        // Helper Format Rupiah
+        function formatRupiah(num) {
+            return "Rp" + num.toLocaleString("id-ID");
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Update Badge Keranjang
+        function updateCartBadge() {
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = totalQty;
+            badge.style.display = totalQty > 0 ? 'flex' : 'none';
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navigasi Utama SPA
+        function navigateTo(page, param = null) {
+            state.currentPage = page;
+
+            if (page === 'katalog' && param) {
+                state.selectedCategory = param;
+            }
+            if (page === 'detail' && param) {
+                const prod = PRODUCTS.find(p => p.id === param);
+                if (prod) {
+                    state.selectedProductId = param;
+                    state.detailState = {
+                        imageIndex: 0,
+                        size: prod.sizes.includes('M') ? 'M' : prod.sizes[0],
+                        colorIndex: 0,
+                        qty: 1
+                    };
+                }
+            }
+
+            // Update status tombol nav aktif
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const target = btn.getAttribute('data-nav');
+                const indicator = btn.querySelector('.nav-indicator');
+                if (target === page || (page === 'detail' && target === 'katalog')) {
+                    btn.classList.remove('text-gray-600', 'font-medium');
+                    btn.classList.add('text-brand', 'font-semibold');
+                    if (indicator) indicator.classList.remove('hidden');
+                } else {
+                    btn.classList.add('text-gray-600', 'font-medium');
+                    btn.classList.remove('text-brand', 'font-semibold');
+                    if (indicator) indicator.classList.add('hidden');
+                }
+            });
+
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Pencarian Real-Time
+        function handleSearch(val) {
+            state.searchQuery = val.trim();
+            if (state.currentPage !== 'katalog') {
+                state.currentPage = 'katalog';
+                // Update active nav tab to Katalog
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    const target = btn.getAttribute('data-nav');
+                    const indicator = btn.querySelector('.nav-indicator');
+                    if (target === 'katalog') {
+                        btn.classList.remove('text-gray-600', 'font-medium');
+                        btn.classList.add('text-brand', 'font-semibold');
+                        if (indicator) indicator.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('text-gray-600', 'font-medium');
+                        btn.classList.remove('text-brand', 'font-semibold');
+                        if (indicator) indicator.classList.add('hidden');
+                    }
+                });
+            }
+            renderApp();
+        }
+
+        // Tambah Produk ke Keranjang
+        function addToCart(productId, size = null, color = null, qty = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const chosenSize = size || (product.sizes.includes('M') ? 'M' : product.sizes[0]);
+            const chosenColor = color || product.colors[0].name;
+            const cartId = `item-${product.id}-${chosenSize}-${chosenColor}`;
+
+            const existing = state.cart.find(item => item.cartId === cartId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({
+                    cartId,
+                    productId: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: chosenSize,
+                    color: chosenColor,
+                    qty: qty,
+                    image: product.images[0],
+                    checked: true
+                });
+            }
+
+            updateCartBadge();
+            showToast(`"${product.name}" ditambahkan ke keranjang!`);
+            if (state.currentPage === 'keranjang') {
+                renderApp();
+            }
+        }
+
+        // ==================== RENDER HALAMAN BERANDA ====================
+        function renderBeranda() {
+            const categories = [
+                { name: "Elektronik", filter: "Elektronik", icon: "monitor-smartphone", desc: "Gadget & Audio" },
+                { name: "Fashion", filter: "Fesyen", icon: "shirt", desc: "Kaos, Kemeja & Jaket" },
+                { name: "Rumah Tangga", filter: "Rumah Tangga", icon: "home", desc: "Perlengkapan Harian" },
+                { name: "Olahraga", filter: "Olahraga", icon: "footprints", desc: "Sepatu & Sport" },
+                { name: "Aksesoris", filter: "Aksesoris", icon: "backpack", desc: "Tas & Gantungan" }
+            ];
+
+            const featuredProducts = [PRODUCTS[6], PRODUCTS[0], PRODUCTS[1], PRODUCTS[2]];
+
+            return `
+                <div class="fade-in">
+                    <!-- HERO SECTION -->
+                    <section class="relative overflow-hidden bg-cream pt-8 pb-14 sm:pt-14 sm:pb-20">
+                        <!-- Elemen Dekoratif Lingkaran Oranye Lembut -->
+                        <div class="hidden lg:block absolute top-10 right-[12%] w-80 h-80 rounded-full bg-orange-200/45 blur-2xl pointer-events-none"></div>
+                        <div class="hidden lg:block absolute bottom-6 right-[38%] w-16 h-16 rounded-full bg-brand/15 pointer-events-none"></div>
+
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                                
+                                <!-- Kolom Kiri Hero -->
+                                <div class="lg:col-span-6 text-left space-y-6">
+                                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-orange-200/80 text-brand text-xs font-semibold shadow-2xs">
+                                        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+                                        Demo Katalog E-Commerce by FrontStore Studio
+                                    </div>
+
+                                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-gray-900 leading-[1.12] tracking-tight">
+                                        Temukan Produk Favoritmu dengan Mudah
+                                    </h1>
+
+                                    <p class="text-base sm:text-lg text-gray-700 max-w-lg leading-relaxed">
+                                        Belanja cepat, aman, dan langsung terhubung ke WhatsApp. Pilih produk UMKM favoritmu dalam satu klik tanpa ribet.
+                                    </p>
+
+                                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                                        <button onclick="navigateTo('katalog')" class="px-7 py-3.5 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-sm sm:text-base inline-flex items-center gap-2 shadow-lg shadow-brand/25 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                                            Belanja Sekarang
+                                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                        </button>
+
+                                        <button onclick="navigateTo('tentang')" class="px-6 py-3.5 rounded-full bg-white hover:bg-orange-50 text-gray-800 font-semibold text-sm border border-orange-200/80 transition-colors cursor-pointer">
+                                            Buat Website Seperti Ini
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Kolom Kanan Hero: Showcase Produk Gaya Hidup -->
+                                <div class="lg:col-span-6">
+                                    <div class="relative mx-auto max-w-lg">
+                                        <!-- Lingkaran Latar Krem Tua -->
+                                        <div class="w-72 h-72 sm:w-96 sm:h-96 mx-auto rounded-full bg-cream-dark/90 flex items-center justify-center relative p-6">
+                                            <!-- Tas Ransel Utama -->
+                                            <img 
+                                                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" 
+                                                alt="Tas Ransel Gaya Hidup" 
+                                                class="w-60 h-60 sm:w-72 sm:h-72 object-cover rounded-3xl shadow-xl border-4 border-white transform -rotate-2 hover:rotate-0 transition-transform duration-300"
+                                            >
+
+                                            <!-- Floating Card Headphone Kiri Bawah -->
+                                            <div onclick="navigateTo('detail', 10)" class="cursor-pointer absolute -left-3 sm:-left-6 bottom-6 bg-white p-2.5 sm:p-3 rounded-2xl shadow-soft border border-orange-100 flex items-center gap-2.5 hover:scale-105 transition-transform">
+                                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=150&q=80" alt="Headphone" class="w-12 h-12 rounded-xl object-cover bg-cream-light">
+                                                <div class="pr-2">
+                                                    <p class="text-xs font-bold text-gray-900">Headphone</p>
+                                                    <p class="text-[11px] font-semibold text-brand">Rp185.000</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Floating Card Botol Minum Kanan Bawah -->
+                                            <div onclick="navigateTo('detail', 11)" class="cursor-pointer absolute -right-2 sm:-right-5 bottom-12 bg-white p-2.5 sm:p-3 rounded-2xl shadow-soft border border-orange-100 flex items-center gap-2.5 hover:scale-105 transition-transform">
+                                                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=150&q=80" alt="Botol Minum" class="w-12 h-12 rounded-xl object-cover bg-cream-light">
+                                                <div class="pr-2">
+                                                    <p class="text-xs font-bold text-gray-900">Vacuum Flask</p>
+                                                    <p class="text-[11px] font-semibold text-brand">Rp65.000</p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Badge WhatsApp Integrated -->
+                                            <div class="absolute -top-3 right-4 bg-whatsapp text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-md flex items-center gap-1.5">
+                                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                                Order via WA
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 5 KARTU KATEGORI DI BAWAH HERO -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-20">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+                            ${categories.map(cat => `
+                                <div onclick="navigateTo('katalog', '${cat.filter}')" class="group bg-white rounded-2xl p-5 sm:p-6 shadow-card hover:shadow-soft border border-orange-100/70 hover:border-brand/40 flex flex-col items-center text-center cursor-pointer transition-all duration-200 hover:-translate-y-1">
+                                    <div class="w-16 h-16 rounded-full bg-cream-dark/80 group-hover:bg-brand-soft flex items-center justify-center mb-3.5 transition-colors">
+                                        <i data-lucide="${cat.icon}" class="w-7 h-7 text-gray-800 group-hover:text-brand transition-colors"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-base text-gray-900 group-hover:text-brand transition-colors">${cat.name}</h3>
+                                    <p class="text-xs text-gray-500 mt-1">${cat.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- PRODUK PILIHAN & PROMO UNGGULAN -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand">Pilihan Terpopuler</span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900 mt-1">Produk Unggulan Minggu Ini</h2>
+                            </div>
+                            <button onclick="navigateTo('katalog', 'Semua Produk')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover cursor-pointer">
+                                Lihat Semua Katalog <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${featuredProducts.map(prod => renderProductCard(prod)).join('')}
+                        </div>
+                    </section>
+
+                    <!-- BANNER AJAKAN UMKM (FRONTSTORE STUDIO) -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+                        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-orange-100 flex flex-col lg:flex-row items-center justify-between gap-8">
+                            <div class="space-y-3 max-w-2xl">
+                                <span class="inline-block px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">
+                                    Jasa Pembuatan Website UMKM
+                                </span>
+                                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900">
+                                    Punya Usaha UMKM? Miliki Website Katalog Sendiri Mulai Rp150.000!
+                                </h3>
+                                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                                    Tingkatkan kepercayaan pembeli dengan katalog produk yang rapi, responsif di HP, dan checkout otomatis langsung masuk ke WhatsApp Anda.
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
+                                <button onclick="navigateTo('tentang')" class="px-6 py-3.5 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-sm text-center shadow-md transition-colors cursor-pointer">
+                                    Lihat Paket Harga
+                                </button>
+                                <a href="https://wa.me/${ADMIN_WA_NUMBER}?text=Halo%20FrontStore%20Studio,%20saya%20mau%20tanya%20paket%20pembuatan%20website%20UMKM." target="_blank" class="px-6 py-3.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md transition-colors">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> Chat Admin
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        // ==================== KOMPONEN KARTU PRODUK ====================
+        function renderProductCard(product) {
+            return `
+                <div class="bg-white rounded-2xl p-4 shadow-card hover:shadow-soft border border-orange-100/70 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 group">
+                    <div>
+                        <!-- Area Gambar Produk -->
+                        <div onclick="navigateTo('detail', ${product.id})" class="relative aspect-square rounded-xl bg-cream-dark/60 overflow-hidden mb-3.5 cursor-pointer">
+                            ${product.badge ? `
+                                <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-full bg-brand text-white text-[11px] font-bold tracking-wide shadow-xs">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                            <img 
+                                src="${product.images[0]}" 
+                                alt="${product.name}" 
+                                loading="lazy"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                        </div>
+
+                        <!-- Info Produk -->
+                        <div onclick="navigateTo('detail', ${product.id})" class="cursor-pointer">
+                            <span class="text-[11px] font-medium text-gray-400">${product.category}</span>
+                            <h3 class="font-display font-bold text-base text-gray-900 group-hover:text-brand transition-colors line-clamp-1 mt-0.5">
+                                ${product.name}
+                            </h3>
+                            <div class="flex items-baseline gap-2 mt-1 mb-3.5">
+                                <span class="font-display font-extrabold text-lg text-gray-900">${formatRupiah(product.price)}</span>
+                                ${product.originalPrice ? `
+                                    <span class="text-xs text-gray-400 line-through">${formatRupiah(product.originalPrice)}</span>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol + Keranjang -->
+                    <button onclick="addToCart(${product.id})" class="w-full py-2.5 px-4 rounded-full bg-brand hover:bg-brand-hover active:scale-98 text-white font-semibold text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Keranjang
+                    </button>
+                </div>
+            `;
+        }
+
+        // ==================== RENDER HALAMAN KATALOG ====================
+        function renderKatalog() {
+            const categories = ["Semua Produk", "Fesyen", "Kuliner", "Aksesoris", "Elektronik", "Olahraga", "Rumah Tangga"];
+
+            // Filter produk berdasarkan state
+            let filtered = PRODUCTS.filter(p => {
+                const matchCat = state.selectedCategory === "Semua Produk" || p.category.toLowerCase() === state.selectedCategory.toLowerCase();
+                const matchSearch = !state.searchQuery || p.name.toLowerCase().includes(state.searchQuery.toLowerCase()) || p.category.toLowerCase().includes(state.searchQuery.toLowerCase());
+                const min = state.minPrice !== '' ? parseInt(state.minPrice) : 0;
+                const max = state.maxPrice !== '' ? parseInt(state.maxPrice) : Infinity;
+                const matchPrice = p.price >= min && p.price <= max;
+                return matchCat && matchSearch && matchPrice;
+            });
+
+            // Sorting
+            if (state.sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                filtered.sort((a, b) => b.popularScore - a.popularScore);
+            }
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 fade-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- SIDEBAR KIRI: FILTER PRODUK -->
+                        <aside class="lg:col-span-3 bg-white rounded-3xl p-6 shadow-card border border-orange-100/80">
+                            <h2 class="font-display font-extrabold text-xl text-gray-900 mb-5">Filter Produk</h2>
+
+                            <!-- Filter Kategori -->
+                            <div class="mb-6">
+                                <h3 class="font-display font-bold text-sm text-gray-800 mb-3">Kategori</h3>
+                                <ul class="space-y-1.5">
+                                    ${categories.map(cat => {
+                                        const isActive = state.selectedCategory === cat;
+                                        return `
+                                            <li>
+                                                <button 
+                                                    onclick="selectCatalogCategory('${cat}')" 
+                                                    class="w-full text-left px-3.5 py-2 rounded-xl text-sm transition-colors cursor-pointer ${isActive ? 'bg-brand-soft text-brand font-bold' : 'text-gray-600 hover:bg-gray-50 font-medium'}"
+                                                >
+                                                    ${cat}
+                                                </button>
+                                            </li>
+                                        `;
+                                    }).join('')}
+                                </ul>
+                            </div>
+
+                            <!-- Filter Harga -->
+                            <div class="pt-5 border-t border-gray-100">
+                                <h3 class="font-display font-bold text-sm text-gray-800 mb-3">Harga</h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <input 
+                                        type="number" 
+                                        id="filter-min-price" 
+                                        value="${state.minPrice}" 
+                                        placeholder="Min (Rp)" 
+                                        class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:bg-white"
+                                    >
+                                    <span class="text-gray-400 text-xs">-</span>
+                                    <input 
+                                        type="number" 
+                                        id="filter-max-price" 
+                                        value="${state.maxPrice}" 
+                                        placeholder="Max (Rp)" 
+                                        class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:bg-white"
+                                    >
+                                </div>
+                                <button onclick="applyPriceFilter()" class="w-full py-2.5 px-4 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer">
+                                    Terapkan
+                                </button>
+                                ${(state.minPrice || state.maxPrice || state.searchQuery || state.selectedCategory !== 'Semua Produk') ? `
+                                    <button onclick="resetAllFilters()" class="w-full mt-2 py-2 text-xs font-semibold text-gray-500 hover:text-brand transition-colors cursor-pointer">
+                                        Reset Filter
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </aside>
+
+                        <!-- AREA KANAN: GRID KATALOG PRODUK -->
+                        <div class="lg:col-span-9">
+                            <!-- Header Katalog -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                <div>
+                                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900">Katalog Produk</h1>
+                                    <p class="text-sm text-gray-600 mt-0.5">
+                                        ${state.searchQuery 
+                                            ? `Hasil pencarian "${state.searchQuery}" (${filtered.length} produk)` 
+                                            : `Menampilkan ${filtered.length} produk ${state.selectedCategory !== 'Semua Produk' ? 'kategori ' + state.selectedCategory : 'semua kategori'}`}
+                                    </p>
+                                </div>
+
+                                <!-- Dropdown Urutkan -->
+                                <div class="flex items-center gap-2 self-start sm:self-auto">
+                                    <select 
+                                        onchange="changeSortOrder(this.value)" 
+                                        class="bg-white border border-gray-200 text-gray-700 text-sm font-medium rounded-xl px-4 py-2.5 shadow-2xs focus:outline-none focus:border-brand cursor-pointer"
+                                    >
+                                        <option value="popular" ${state.sortBy === 'popular' ? 'selected' : ''}>Urutkan: Terpopuler</option>
+                                        <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Harga: Terendah</option>
+                                        <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Harga: Tertinggi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Grid Produk 3 Kolom -->
+                            ${filtered.length > 0 ? `
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    ${filtered.map(prod => renderProductCard(prod)).join('')}
+                                </div>
+                            ` : `
+                                <div class="bg-white rounded-3xl p-12 text-center border border-orange-100 shadow-card">
+                                    <div class="w-16 h-16 rounded-full bg-brand-soft text-brand flex items-center justify-center mx-auto mb-4">
+                                        <i data-lucide="search-x" class="w-8 h-8"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-gray-900">Produk Tidak Ditemukan</h3>
+                                    <p class="text-sm text-gray-500 mt-1 mb-5">Coba ubah kata kunci pencarian atau reset filter harga & kategori.</p>
+                                    <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors cursor-pointer">
+                                        Tampilkan Semua Produk
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        // Helper Filter Katalog
+        function selectCatalogCategory(cat) {
+            state.selectedCategory = cat;
+            renderApp();
+        }
+        function applyPriceFilter() {
+            state.minPrice = document.getElementById('filter-min-price').value;
+            state.maxPrice = document.getElementById('filter-max-price').value;
+            renderApp();
+        }
+        function changeSortOrder(val) {
+            state.sortBy = val;
+            renderApp();
+        }
+        function resetAllFilters() {
+            state.selectedCategory = 'Semua Produk';
+            state.minPrice = '';
+            state.maxPrice = '';
+            state.searchQuery = '';
+            const searchInput = document.getElementById('global-search');
+            if (searchInput) searchInput.value = '';
+            renderApp();
+        }
+
+        // ==================== RENDER HALAMAN DETAIL PRODUK ====================
+        function renderDetail() {
+            const product = PRODUCTS.find(p => p.id === state.selectedProductId) || PRODUCTS[6];
+            const dState = state.detailState;
+            const currentImage = product.images[dState.imageIndex] || product.images[0];
+            const selectedColorObj = product.colors[dState.colorIndex] || product.colors[0];
+
+            // Format link pesan langsung ke WhatsApp
+            const waText = encodeURIComponent(
+                `Halo FrontStore! Saya ingin memesan produk:\n\n` +
+                `• *Produk:* ${product.name}\n` +
+                `• *Ukuran/Varian:* ${dState.size}\n` +
+                `• *Warna:* ${selectedColorObj.name}\n` +
+                `• *Jumlah:* ${dState.qty}\n` +
+                `• *Total Harga:* ${formatRupiah(product.price * dState.qty)}\n\n` +
+                `Apakah stok masih tersedia?`
+            );
+            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${waText}`;
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+                    <!-- Tombol Kembali -->
+                    <button onclick="navigateTo('katalog')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-brand mb-6 cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Katalog
+                    </button>
+
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-orange-100/80">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                            
+                            <!-- KOLOM KIRI: GALERI FOTO PRODUK -->
+                            <div class="lg:col-span-6 space-y-4">
+                                <div class="aspect-square rounded-2xl bg-cream-light overflow-hidden border border-orange-100">
+                                    <img src="${currentImage}" alt="${product.name}" class="w-full h-full object-cover transition-all duration-300">
+                                </div>
+                                
+                                <!-- 3 Thumbnail Kecil -->
+                                <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-sm">
+                                    ${product.images.map((img, idx) => `
+                                        <button 
+                                            onclick="changeDetailImage(${idx})" 
+                                            class="aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${dState.imageIndex === idx ? 'border-brand ring-2 ring-brand/20' : 'border-gray-200 opacity-75 hover:opacity-100'}"
+                                        >
+                                            <img src="${img}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover">
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- KOLOM KANAN: INFORMASI & PEMESANAN -->
+                            <div class="lg:col-span-6 space-y-5">
+                                <!-- Breadcrumb Pill Oranye -->
+                                <div class="inline-block px-3.5 py-1 rounded-full bg-brand text-white text-xs font-semibold">
+                                    Katalog / ${product.subCategory}
+                                </div>
+
+                                <!-- Judul Produk -->
+                                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-gray-900 leading-tight">
+                                    ${product.name}
+                                </h1>
+
+                                <!-- Rating Bintang -->
+                                <div class="flex items-center gap-2 text-sm">
+                                    <div class="flex items-center text-brand">
+                                        <i data-lucide="star" class="w-4 h-4 fill-brand"></i>
+                                        <i data-lucide="star" class="w-4 h-4 fill-brand"></i>
+                                        <i data-lucide="star" class="w-4 h-4 fill-brand"></i>
+                                        <i data-lucide="star" class="w-4 h-4 fill-brand"></i>
+                                        <i data-lucide="star" class="w-4 h-4 fill-brand"></i>
+                                    </div>
+                                    <span class="font-bold text-gray-900">${product.rating}</span>
+                                    <span class="text-gray-500">(${product.reviews} Ulasan)</span>
+                                </div>
+
+                                <!-- Harga Tebal -->
+                                <div class="flex items-baseline gap-3 pt-1">
+                                    <span class="font-display font-extrabold text-3xl text-gray-900">${formatRupiah(product.price)}</span>
+                                    ${product.originalPrice ? `
+                                        <span class="text-base text-gray-400 line-through">${formatRupiah(product.originalPrice)}</span>
+                                    ` : ''}
+                                </div>
+
+                                <!-- Pemilih Ukuran -->
+                                <div class="pt-2">
+                                    <span class="block text-sm font-bold text-gray-900 mb-2.5">Ukuran</span>
+                                    <div class="flex flex-wrap gap-2.5">
+                                        ${product.sizes.map(sz => {
+                                            const active = dState.size === sz;
+                                            return `
+                                                <button 
+                                                    onclick="selectDetailSize('${sz}')" 
+                                                    class="min-w-[48px] px-4 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer ${active ? 'border-2 border-gray-900 bg-gray-50 text-gray-900' : 'border-gray-300 text-gray-600 hover:border-gray-500'}"
+                                                >
+                                                    ${sz}
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Pemilih Warna -->
+                                <div>
+                                    <span class="block text-sm font-bold text-gray-900 mb-2.5">
+                                        Pilihan Warna: <span class="font-normal text-gray-600">${selectedColorObj.name}</span>
+                                    </span>
+                                    <div class="flex items-center gap-3">
+                                        ${product.colors.map((clr, idx) => {
+                                            const active = dState.colorIndex === idx;
+                                            return `
+                                                <button 
+                                                    onclick="selectDetailColor(${idx})" 
+                                                    title="${clr.name}"
+                                                    style="background-color: ${clr.hex}"
+                                                    class="w-8 h-8 rounded-full border border-gray-300 transition-transform cursor-pointer ${active ? 'ring-2 ring-offset-2 ring-gray-900 scale-110' : 'hover:scale-105'}"
+                                                ></button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Pengatur Jumlah -->
+                                <div class="flex items-center gap-4 pt-1">
+                                    <span class="text-sm font-bold text-gray-900">Jumlah</span>
+                                    <div class="inline-flex items-center border border-gray-300 rounded-xl overflow-hidden bg-white">
+                                        <button onclick="updateDetailQty(-1)" class="w-9 h-9 flex items-center justify-center text-gray-600 hover:bg-gray-100 font-bold cursor-pointer">-</button>
+                                        <span class="w-10 text-center text-sm font-bold text-gray-900">${dState.qty}</span>
+                                        <button onclick="updateDetailQty(1)" class="w-9 h-9 flex items-center justify-center text-gray-600 hover:bg-gray-100 font-bold cursor-pointer">+</button>
+                                    </div>
+                                </div>
+
+                                <!-- Deskripsi Produk -->
+                                <p class="text-sm text-gray-600 leading-relaxed pt-2 border-t border-gray-100">
+                                    ${product.description}
+                                </p>
+
+                                <!-- Tombol Aksi Utama -->
+                                <div class="space-y-3 pt-3">
+                                    <button 
+                                        onclick="addToCart(${product.id}, '${dState.size}', '${selectedColorObj.name}', ${dState.qty})" 
+                                        class="w-full py-3.5 px-6 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-base flex items-center justify-center gap-2.5 shadow-md shadow-brand/20 transition-all cursor-pointer"
+                                    >
+                                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                        Tambah ke Keranjang
+                                    </button>
+
+                                    <a 
+                                        href="${waUrl}" 
+                                        target="_blank" 
+                                        class="w-full py-3.5 px-6 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-base flex items-center justify-center gap-2.5 shadow-md shadow-whatsapp/20 transition-all"
+                                    >
+                                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                        Pesan via WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Helper Detail Produk
+        function changeDetailImage(idx) {
+            state.detailState.imageIndex = idx;
+            renderApp();
+        }
+        function selectDetailSize(sz) {
+            state.detailState.size = sz;
+            renderApp();
+        }
+        function selectDetailColor(idx) {
+            state.detailState.colorIndex = idx;
+            renderApp();
+        }
+        function updateDetailQty(delta) {
+            const next = state.detailState.qty + delta;
+            if (next >= 1) {
+                state.detailState.qty = next;
+                renderApp();
+            }
+        }
+
+        // ==================== RENDER HALAMAN KERANJANG BELANJA ====================
+        function renderKeranjang() {
+            const selectedItems = state.cart.filter(item => item.checked);
+            const totalItemCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = selectedItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const promoDiscount = subtotal >= 100000 ? 15000 : 0;
+            const totalPayment = Math.max(0, subtotal - promoDiscount);
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- KOLOM KIRI: DAFTAR ITEM KERANJANG -->
+                        <div class="lg:col-span-8">
+                            <div class="flex items-baseline justify-between mb-6 pb-4 border-b border-orange-200/70">
+                                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900">Keranjang Belanja</h1>
+                                <span class="text-sm font-semibold text-gray-700">${totalItemCount} Barang</span>
+                            </div>
+
+                            ${state.cart.length > 0 ? `
+                                <div class="space-y-4">
+                                    ${state.cart.map(item => `
+                                        <div class="bg-white sm:bg-transparent rounded-2xl p-4 sm:px-2 sm:py-5 border border-orange-100 sm:border-0 sm:border-b sm:border-orange-200/70 sm:rounded-none flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                            
+                                            <!-- Kiri: Checkbox, Gambar, Nama & Ukuran -->
+                                            <div class="flex items-center gap-4">
+                                                <input 
+                                                    type="checkbox" 
+                                                    ${item.checked ? 'checked' : ''} 
+                                                    onchange="toggleCartItemCheck('${item.cartId}')"
+                                                    class="custom-checkbox shrink-0"
+                                                >
+                                                <img 
+                                                    src="${item.image}" 
+                                                    alt="${item.name}" 
+                                                    onclick="navigateTo('detail', ${item.productId})"
+                                                    class="w-20 h-20 rounded-2xl object-cover bg-cream-dark cursor-pointer shrink-0 border border-orange-100"
+                                                >
+                                                <div>
+                                                    <h3 onclick="navigateTo('detail', ${item.productId})" class="font-display font-bold text-base sm:text-lg text-gray-900 hover:text-brand cursor-pointer">
+                                                        ${item.name}
+                                                    </h3>
+                                                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                                        Ukuran: ${item.size} ${item.color ? `• ${item.color}` : ''}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Kanan: Kontrol Kuantitas, Harga, Hapus -->
+                                            <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-6 pl-8 sm:pl-0">
+                                                <!-- Quantity Pill -->
+                                                <div class="inline-flex items-center bg-white border border-gray-200 rounded-xl shadow-2xs">
+                                                    <button onclick="updateCartItemQty('${item.cartId}', -1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-brand font-bold cursor-pointer">-</button>
+                                                    <span class="w-8 text-center text-sm font-bold text-gray-900">${item.qty}</span>
+                                                    <button onclick="updateCartItemQty('${item.cartId}', 1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-brand font-bold cursor-pointer">+</button>
+                                                </div>
+
+                                                <!-- Harga Item -->
+                                                <span class="font-display font-extrabold text-base sm:text-lg text-gray-900 min-w-[95px] text-right">
+                                                    ${formatRupiah(item.price * item.qty)}
+                                                </span>
+
+                                                <!-- Tombol Hapus -->
+                                                <button onclick="removeCartItem('${item.cartId}')" title="Hapus Barang" class="p-2 text-brand hover:bg-brand-soft rounded-xl transition-colors cursor-pointer">
+                                                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : `
+                                <div class="bg-white rounded-3xl p-12 text-center border border-orange-100 shadow-card">
+                                    <div class="w-16 h-16 rounded-full bg-brand-soft text-brand flex items-center justify-center mx-auto mb-4">
+                                        <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-xl text-gray-900">Keranjang Belanja Kosong</h3>
+                                    <p class="text-sm text-gray-500 mt-1 mb-6">Yuk jelajahi katalog produk UMKM menarik di FrontStore!</p>
+                                    <button onclick="navigateTo('katalog')" class="px-7 py-3 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-sm transition-colors cursor-pointer">
+                                        Mulai Belanja
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+
+                        <!-- KOLOM KANAN: RINGKASAN BELANJA -->
+                        <div class="lg:col-span-4">
+                            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border border-orange-100/80 sticky top-24">
+                                <h2 class="font-display font-extrabold text-xl text-gray-900 mb-5">Ringkasan Belanja</h2>
+
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex justify-between text-gray-600">
+                                        <span>Subtotal Produk:</span>
+                                        <span class="font-semibold text-gray-900">${formatRupiah(subtotal)}</span>
+                                    </div>
+                                    <div class="flex justify-between text-gray-600">
+                                        <span>Diskon Promo:</span>
+                                        <span class="font-semibold text-brand">${promoDiscount > 0 ? '-' + formatRupiah(promoDiscount) : 'Rp0'}</span>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-gray-200 my-5"></div>
+
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="font-display font-bold text-base text-gray-900">Total Pembayaran:</span>
+                                    <span class="font-display font-extrabold text-xl text-gray-900">${formatRupiah(totalPayment)}</span>
+                                </div>
+
+                                <button 
+                                    onclick="openCheckoutModal(${selectedItems.length}, ${totalPayment})" 
+                                    ${selectedItems.length === 0 ? 'disabled' : ''}
+                                    class="w-full py-3.5 px-6 rounded-full bg-brand hover:bg-brand-hover disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold text-base shadow-md shadow-brand/20 transition-all cursor-pointer"
+                                >
+                                    Lanjut ke Checkout
+                                </button>
+
+                                <p class="text-[11px] text-gray-400 text-center mt-3">
+                                    Pesanan akan otomatis diformat dan dikirim ke WhatsApp Admin
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        // Helper Keranjang
+        function toggleCartItemCheck(cartId) {
+            const item = state.cart.find(i => i.cartId === cartId);
+            if (item) item.checked = !item.checked;
+            renderApp();
+        }
+        function updateCartItemQty(cartId, delta) {
+            const item = state.cart.find(i => i.cartId === cartId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    state.cart = state.cart.filter(i => i.cartId !== cartId);
+                }
+            }
+            updateCartBadge();
+            renderApp();
+        }
+        function removeCartItem(cartId) {
+            state.cart = state.cart.filter(i => i.cartId !== cartId);
+            updateCartBadge();
+            showToast("Produk dihapus dari keranjang");
+            renderApp();
+        }
+
+        // Modal Checkout WhatsApp
+        function openCheckoutModal(count, total) {
+            if (count === 0) return;
+            document.getElementById('modal-item-count').textContent = `${count} Jenis Barang`;
+            document.getElementById('modal-total-price').textContent = formatRupiah(total);
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function submitWhatsAppCheckout(e) {
+            e.preventDefault();
+            const custName = document.getElementById('cust-name').value.trim();
+            const custAddress = document.getElementById('cust-address').value.trim();
+            const selectedItems = state.cart.filter(item => item.checked);
+
+            const subtotal = selectedItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const promoDiscount = subtotal >= 100000 ? 15000 : 0;
+            const totalPayment = Math.max(0, subtotal - promoDiscount);
+
+            let itemsText = selectedItems.map((item, idx) => 
+                `${idx + 1}. ${item.name} (${item.size}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`
+            ).join('\n');
+
+            const fullMsg = encodeURIComponent(
+                `Halo Admin *FrontStore*! Saya ingin melakukan pemesanan:\n\n` +
+                `*Data Pemesan:*\n` +
+                `Nama: ${custName}\n` +
+                `Alamat/Catatan: ${custAddress}\n\n` +
+                `*Rincian Pesanan:*\n` +
+                `${itemsText}\n\n` +
+                `Subtotal: ${formatRupiah(subtotal)}\n` +
+                `Diskon Promo: -${formatRupiah(promoDiscount)}\n` +
+                `*Total Pembayaran: ${formatRupiah(totalPayment)}*\n\n` +
+                `Mohon info metode pembayarannya. Terima kasih!`
+            );
+
+            closeCheckoutModal();
+            window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${fullMsg}`, '_blank');
+        }
+
+        // ==================== RENDER HALAMAN PROMO ====================
+        function renderPromo() {
+            const promoProducts = PRODUCTS.filter(p => p.badge !== null);
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+                    <!-- Banner Promo Utama -->
+                    <div class="bg-gradient-to-r from-brand to-orange-500 rounded-3xl p-7 sm:p-10 text-white shadow-soft mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-xl">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+                                Promo Spesial UMKM
+                            </span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl">
+                                Diskon Hemat & Potongan Otomatis Rp15.000!
+                            </h1>
+                            <p class="text-sm sm:text-base text-orange-50">
+                                Nikmati potongan harga langsung di keranjang untuk setiap total belanja minimal Rp100.000. Berlaku untuk semua kategori produk!
+                            </p>
+                        </div>
+                        <div class="bg-white text-gray-900 rounded-2xl p-5 text-center shrink-0 shadow-lg">
+                            <p class="text-xs font-semibold text-gray-500 uppercase">Kode Voucher Otomatis</p>
+                            <p class="font-display font-extrabold text-2xl text-brand tracking-wider my-1">UMKMHEBAT</p>
+                            <p class="text-[11px] text-gray-500">Otomatis aktif di halaman Keranjang</p>
+                        </div>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl text-gray-900 mb-6">Produk Sedang Diskon (${promoProducts.length})</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        ${promoProducts.map(prod => renderProductCard(prod)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== RENDER HALAMAN TENTANG (FRONTSTORE STUDIO) ====================
+        function renderTentang() {
+            const packages = [
+                {
+                    name: "Paket Starter",
+                    price: "Rp150.000",
+                    desc: "Cocok untuk pebisnis pemula & promosi satu produk unggulan.",
+                    features: [
+                        "Landing Page 1 Halaman Modern",
+                        "Desain Responsif 100% di HP & Laptop",
+                        "Tombol Order Langsung ke WhatsApp",
+                        "Gratis Konsultasi Desain",
+                        "Pengerjaan Cepat 2–3 Hari"
+                    ],
+                    popular: false
+                },
+                {
+                    name: "Paket Bisnis",
+                    price: "Rp300.000",
+                    desc: "Pilihan favorit UMKM untuk menampilkan banyak katalog produk rapi.",
+                    features: [
+                        "Website Katalog Multi-Halaman",
+                        "Fitur Pencarian & Filter Kategori",
+                        "Keranjang Belanja Otomatis",
+                        "Integrasi Checkout Format WhatsApp",
+                        "Pengerjaan 3–5 Hari + Revisi"
+                    ],
+                    popular: true
+                },
+                {
+                    name: "Paket Pro",
+                    price: "Rp500.000",
+                    desc: "Solusi lengkap terima beres siap online untuk brand berkembang.",
+                    features: [
+                        "Custom UI/UX Eksklusif Sesuai Brand",
+                        "Semua Fitur Paket Bisnis Lengkap",
+                        "Gratis Domain & Hosting 1 Tahun",
+                        "Optimasi Kecepatan & SEO Dasar",
+                        "Prioritas Support & Maintenance"
+                    ],
+                    popular: false
+                }
+            ];
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-14">
+                    
+                    <!-- Profil Studio -->
+                    <div class="bg-white rounded-3xl p-7 sm:p-12 shadow-soft border border-orange-100">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">
+                                    Tentang FrontStore Studio
+                                </span>
+                                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-gray-900 leading-tight">
+                                    Membantu UMKM Go Digital dengan Tampilan Website Modern
+                                </h1>
+                                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                                    <strong>FrontStore Studio</strong> adalah layanan jasa pembuatan website penjualan (katalog toko online & landing page e-commerce) yang berfokus pada pengembangan antarmuka (<em>front-end</em>) modern, cepat, responsif di semua perangkat, dan terintegrasi langsung dengan pemesanan WhatsApp.
+                                </p>
+                                <div class="bg-cream-light rounded-2xl p-4 border border-orange-100 text-sm">
+                                    <p class="font-bold text-gray-900">Profil Pengembang (LKPD Ujian Praktik PAS Gasal):</p>
+                                    <p class="text-gray-700 mt-0.5">Nama: <span class="font-semibold">Giga Wahyu Aditya</span> • Kelas: <span class="font-semibold">11 PPLG 1</span> (Absen 12)</p>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                                <div class="bg-cream rounded-2xl p-5 text-center border border-orange-100">
+                                    <i data-lucide="smartphone" class="w-8 h-8 text-brand mx-auto mb-2"></i>
+                                    <h3 class="font-display font-bold text-base text-gray-900">100% Responsif</h3>
+                                    <p class="text-xs text-gray-600 mt-1">Nyaman dibuka dari HP maupun laptop</p>
+                                </div>
+                                <div class="bg-cream rounded-2xl p-5 text-center border border-orange-100">
+                                    <i data-lucide="zap" class="w-8 h-8 text-brand mx-auto mb-2"></i>
+                                    <h3 class="font-display font-bold text-base text-gray-900">Akses Cepat</h3>
+                                    <p class="text-xs text-gray-600 mt-1">Kode ringan tanpa loading lambat</p>
+                                </div>
+                                <div class="bg-cream rounded-2xl p-5 text-center border border-orange-100">
+                                    <i data-lucide="shopping-cart" class="w-8 h-8 text-brand mx-auto mb-2"></i>
+                                    <h3 class="font-display font-bold text-base text-gray-900">Keranjang WA</h3>
+                                    <p class="text-xs text-gray-600 mt-1">Rekap pesanan otomatis ke chat admin</p>
+                                </div>
+                                <div class="bg-cream rounded-2xl p-5 text-center border border-orange-100">
+                                    <i data-lucide="palette" class="w-8 h-8 text-brand mx-auto mb-2"></i>
+                                    <h3 class="font-display font-bold text-base text-gray-900">UI/UX Estetik</h3>
+                                    <p class="text-xs text-gray-600 mt-1">Meningkatkan kepercayaan pembeli</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paket Harga Jasa -->
+                    <div>
+                        <div class="text-center max-w-2xl mx-auto mb-10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand">Daftar Harga Layanan</span>
+                            <h2 class="font-display font-extrabold text-3xl text-gray-900 mt-1">Pilih Paket Website Sesuai Kebutuhan Usaha</h2>
+                            <p class="text-sm text-gray-600 mt-2">Harga ramah di kantong UMKM dengan kualitas antarmuka profesional.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            ${packages.map(pkg => `
+                                <div class="bg-white rounded-3xl p-7 shadow-card border ${pkg.popular ? 'border-2 border-brand relative' : 'border-orange-100'} flex flex-col justify-between">
+                                    ${pkg.popular ? `
+                                        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand text-white text-xs font-bold shadow-xs">
+                                            Paling Diminati UMKM
+                                        </span>
+                                    ` : ''}
+                                    <div>
+                                        <h3 class="font-display font-extrabold text-xl text-gray-900">${pkg.name}</h3>
+                                        <p class="text-xs text-gray-500 mt-1 min-h-[32px]">${pkg.desc}</p>
+                                        <div class="my-5 pb-5 border-b border-gray-100">
+                                            <span class="font-display font-extrabold text-3xl text-brand">${pkg.price}</span>
+                                        </div>
+                                        <ul class="space-y-3 text-sm text-gray-700 mb-8">
+                                            ${pkg.features.map(f => `
+                                                <li class="flex items-start gap-2.5">
+                                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand shrink-0 mt-0.5"></i>
+                                                    <span>${f}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                    <a 
+                                        href="https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent('Halo FrontStore Studio, saya tertarik memesan *' + pkg.name + '* (' + pkg.price + '). Bisa konsultasi dulu?')}" 
+                                        target="_blank" 
+                                        class="w-full py-3 px-5 rounded-full ${pkg.popular ? 'bg-brand hover:bg-brand-hover text-white' : 'bg-cream hover:bg-brand hover:text-white text-gray-900'} font-semibold text-sm text-center transition-colors block"
+                                    >
+                                        Pesan ${pkg.name}
+                                    </a>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        // ==================== MAIN RENDER FUNCTION ====================
+        function renderApp() {
+            const container = document.getElementById('app-content');
+            switch (state.currentPage) {
+                case 'beranda':
+                    container.innerHTML = renderBeranda();
+                    break;
+                case 'katalog':
+                    container.innerHTML = renderKatalog();
+                    break;
+                case 'detail':
+                    container.innerHTML = renderDetail();
+                    break;
+                case 'keranjang':
+                    container.innerHTML = renderKeranjang();
+                    break;
+                case 'promo':
+                    container.innerHTML = renderPromo();
+                    break;
+                case 'tentang':
+                    container.innerHTML = renderTentang();
+                    break;
+                default:
+                    container.innerHTML = renderBeranda();
+            }
+
+            // Render ulang semua ikon Lucide setelah DOM diperbarui
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartBadge();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
